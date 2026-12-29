@@ -1,7 +1,14 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 
 export function useShare() {
   const [status, setStatus] = useState('idle') // idle | copied | shared | error
+
+  // Return to idle 2 seconds after showing a result
+  useEffect(() => {
+    if (status === 'idle') return
+    const timer = setTimeout(() => setStatus('idle'), 2000)
+    return () => clearTimeout(timer)
+  }, [status])
 
   const share = async (title, text) => {
     if (navigator.share) {
@@ -17,7 +24,6 @@ export function useShare() {
       try {
         await navigator.clipboard.writeText(text)
         setStatus('copied')
-        setTimeout(() => setStatus('idle'), 2000)
       } catch {
         setStatus('error')
       }

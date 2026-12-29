@@ -1,4 +1,4 @@
-import { Share2, Check, Copy } from 'lucide-react'
+import { Share2, Check, Copy, X } from 'lucide-react'
 import { useShare } from '../hooks/useShare'
 import { formatShareText } from '../utils/formatShareText'
 
@@ -25,6 +25,11 @@ function ShareButton({ city, unit }) {
         <>
           <Check size={14} className="text-green-600 dark:text-green-400" />
           <span>Shared!</span>
+        </>
+      ) : status === 'error' ? (
+        <>
+          <X size={14} className="text-red-600 dark:text-red-400" />
+          <span>Failed</span>
         </>
       ) : (
         <>
