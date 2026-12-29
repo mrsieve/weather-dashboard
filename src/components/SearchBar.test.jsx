@@ -4,17 +4,17 @@ import SearchBar from './SearchBar'
 
 describe('SearchBar component', () => {
   it('renders input with placeholder', () => {
-    render(<SearchBar onSearch={vi.fn()} />)
+    render(<SearchBar value="" onChange={vi.fn()} />)
     expect(
       screen.getByPlaceholderText(/Search city/i)
     ).toBeInTheDocument()
   })
 
-  it('calls onSearch when typing', () => {
-    const onSearch = vi.fn()
-    render(<SearchBar onSearch={onSearch} />)
+  it('calls onChange when typing', () => {
+    const onChange = vi.fn()
+    render(<SearchBar value="" onChange={onChange} />)
     const input = screen.getByPlaceholderText(/Search city/i)
     fireEvent.change(input, { target: { value: 'Tokyo' } })
-    expect(onSearch).toHaveBeenCalledWith('Tokyo')
+    expect(onChange).toHaveBeenCalledWith('Tokyo')
   })
 })
