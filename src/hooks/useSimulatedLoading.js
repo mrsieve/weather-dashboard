@@ -1,16 +1,16 @@
 import { useState, useEffect } from 'react'
 
 export function useSimulatedLoading(dependency, delay = 500) {
-  const [loading, setLoading] = useState(true)
+  const [loadedKey, setLoadedKey] = useState(null)
 
   useEffect(() => {
-    setLoading(true)
     const timer = setTimeout(() => {
-      setLoading(false)
+      setLoadedKey(dependency)
     }, delay)
 
     return () => clearTimeout(timer)
   }, [dependency, delay])
 
-  return loading
+  // Still loading until the timer finishes for the current dependency
+  return loadedKey !== dependency
 }
