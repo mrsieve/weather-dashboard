@@ -1,8 +1,9 @@
 import { Sunrise, Sunset, Gauge, ShieldAlert, Eye, Droplets, Wind, CloudRain } from 'lucide-react'
+import { convertTemp } from '../utils/convertTemp'
 import { getUvLabel } from '../utils/getUvLabel'
 import { getAqiLabel } from '../utils/getAqiLabel'
 
-function WeatherDetails({ city }) {
+function WeatherDetails({ city, unit }) {
   const uv = getUvLabel(city.uvIndex)
   const aqi = getAqiLabel(city.aqi)
 
@@ -64,7 +65,7 @@ function WeatherDetails({ city }) {
           <span>Dew Point</span>
         </div>
         <p className="text-slate-900 dark:text-slate-100 font-semibold text-sm sm:text-base">
-          {city.dewPoint}°C
+          {convertTemp(city.dewPoint, unit)}°{unit}
         </p>
       </div>
 

@@ -1,8 +1,9 @@
 import { motion, AnimatePresence } from 'framer-motion'
 import EmptyState from './EmptyState'
+import { convertTemp } from '../utils/convertTemp'
 import { WeatherIcon } from '../utils/weatherIcons'
 
-function CityList({ cities, onSelectCity }) {
+function CityList({ cities, unit, onSelectCity }) {
   const handleKeyDown = (e, city) => {
     if (e.key === 'Enter' || e.key === ' ') {
       e.preventDefault()
@@ -54,7 +55,7 @@ function CityList({ cities, onSelectCity }) {
               <span>{city.city}, {city.country}</span>
               <span className="flex items-center gap-1">
                 <WeatherIcon icon={city.icon} size={18} className="text-amber-500 dark:text-amber-400" />
-                {city.temp}°C
+                {convertTemp(city.temp, unit)}°{unit}
               </span>
             </motion.li>
           ))}

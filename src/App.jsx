@@ -22,7 +22,7 @@ import { useDarkMode } from './hooks/useDarkMode'
 import { useFavorites } from './hooks/useFavorites'
 import { useRecentSearches } from './hooks/useRecentSearches'
 import { useKeyboardShortcut } from './hooks/useKeyboardShortcut'
-import { useSettings } from './hooks/useSettings'
+import { useSettings, DEFAULT_SETTINGS } from './hooks/useSettings'
 import { mockCities } from './data/mockWeatherData'
 
 function App() {
@@ -48,6 +48,16 @@ function App() {
 
   const toggleUnit = () => {
     setUnit((prev) => (prev === 'C' ? 'F' : 'C'))
+  }
+
+  const handleUpdateSetting = (key, value) => {
+    updateSetting(key, value)
+    if (key === 'defaultUnit') setUnit(value)
+  }
+
+  const handleResetSettings = () => {
+    resetSettings()
+    setUnit(DEFAULT_SETTINGS.defaultUnit)
   }
 
   const handleSelectCity = (city) => {
@@ -81,7 +91,7 @@ function App() {
       />
 
       <SearchBar ref={searchBarRef} value={query} onChange={setQuery}>
-        <CityList cities={filteredCities} onSelectCity={handleSelectCity} />
+        <CityList cities={filteredCities} unit={unit} onSelectCity={handleSelectCity} />
       </SearchBar>
 
       {loading ? (
@@ -95,7 +105,7 @@ function App() {
       ) : (
         <>
           <Forecast forecast={selectedCity.forecast} unit={unit} city={selectedCity} />
-          <WeatherAlert alert={selectedCity.alert} cityId={selectedCity.id} />
+          <WeatherAlert key={selectedCity.id} alert={selectedCity.alert} />
           <CurrentWeather
             city={selectedCity}
             unit={unit}
@@ -105,7 +115,7 @@ function App() {
           />
           <HourlyForecast hourly={selectedCity.hourly} unit={unit} city={selectedCity} />
           <TemperatureGraph hourly={selectedCity.hourly} unit={unit} />
-          <WeatherDetails city={selectedCity} />
+          <WeatherDetails city={selectedCity} unit={unit} />
         </>
       )}
 
@@ -114,8 +124,8 @@ function App() {
         onClose={() => setIsSettingsOpen(false)}
         cities={mockCities}
         settings={settings}
-        onUpdateSetting={updateSetting}
-        onResetSettings={resetSettings}
+        onUpdateSetting={handleUpdateSetting}
+        onResetSettings={handleResetSettings}
         onClearFavorites={clearFavorites}
         onClearRecent={clearRecentSearches}
       />

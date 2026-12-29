@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
 
-const DEFAULT_SETTINGS = {
+export const DEFAULT_SETTINGS = {
   defaultUnit: 'C',
   defaultCityId: '1',
   notificationsEnabled: false,
