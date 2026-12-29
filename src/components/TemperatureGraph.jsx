@@ -23,22 +23,22 @@ function TemperatureGraph({ hourly, unit }) {
   return (
     <div className="mt-4 sm:mt-6 bg-white/80 dark:bg-slate-800/80 backdrop-blur-sm rounded-xl border border-slate-200/50 dark:border-slate-700/50 p-4">
       <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Temperature Trend</h3>
-      <div className="w-full h-48">
+      <div className="w-full h-48 sm:h-64">
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="text-slate-200 dark:text-slate-700" />
             <XAxis
               dataKey="label"
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: '0.75rem' }}
               stroke="currentColor"
               className="text-slate-400 dark:text-slate-500"
               interval={1}
             />
             <YAxis
-              tick={{ fontSize: 11 }}
+              tick={{ fontSize: '0.75rem' }}
               stroke="currentColor"
               className="text-slate-400 dark:text-slate-500"
-              width={35}
+              width={45}
             />
             <Tooltip content={<CustomTooltip unit={unit} />} />
             <Line
