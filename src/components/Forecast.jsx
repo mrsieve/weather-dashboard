@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { AnimatePresence } from 'framer-motion'
 import ForecastCard from './ForecastCard'
 import DayDetailModal from './DayDetailModal'
 import { getTodayShortName } from '../utils/getToday'
@@ -28,16 +29,18 @@ function Forecast({ forecast, unit, city }) {
         ))}
       </div>
 
-      {selectedDay && (
-        <DayDetailModal
-          dayItem={selectedDay}
-          dayIndex={selectedIndex}
-          city={city}
-          unit={unit}
-          isToday={selectedIsToday}
-          onClose={() => setSelectedIndex(null)}
-        />
-      )}
+      <AnimatePresence>
+        {selectedDay && (
+          <DayDetailModal
+            dayItem={selectedDay}
+            dayIndex={selectedIndex}
+            city={city}
+            unit={unit}
+            isToday={selectedIsToday}
+            onClose={() => setSelectedIndex(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

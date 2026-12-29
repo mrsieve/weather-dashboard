@@ -1,5 +1,5 @@
 import { useState, useEffect } from 'react'
-import { motion, AnimatePresence } from 'framer-motion'
+import { motion } from 'framer-motion'
 import { X } from 'lucide-react'
 import { convertTemp } from '../utils/convertTemp'
 import { WeatherIcon } from '../utils/weatherIcons'
@@ -68,60 +68,58 @@ function CityCompareModal({ cities, primaryCity, unit, onClose }) {
   const otherCities = cities.filter((c) => c.id !== primaryCity.id)
 
   return (
-    <AnimatePresence>
+    <motion.div
+      initial={{ opacity: 0 }}
+      animate={{ opacity: 1 }}
+      exit={{ opacity: 0 }}
+      onClick={onClose}
+      className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+    >
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        exit={{ opacity: 0 }}
-        onClick={onClose}
-        className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4"
+        initial={{ opacity: 0, scale: 0.95, y: 10 }}
+        animate={{ opacity: 1, scale: 1, y: 0 }}
+        exit={{ opacity: 0, scale: 0.95, y: 10 }}
+        transition={{ duration: 0.2 }}
+        onClick={(e) => e.stopPropagation()}
+        role="dialog"
+        aria-modal="true"
+        aria-label="Compare cities"
+        className="bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-5"
       >
-        <motion.div
-          initial={{ opacity: 0, scale: 0.95, y: 10 }}
-          animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.95, y: 10 }}
-          transition={{ duration: 0.2 }}
-          onClick={(e) => e.stopPropagation()}
-          role="dialog"
-          aria-modal="true"
-          aria-label="Compare cities"
-          className="bg-white dark:bg-slate-800 rounded-xl shadow-xl border border-slate-200 dark:border-slate-700 max-w-md w-full p-5"
-        >
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Compare Cities</h3>
-            <button
-              onClick={onClose}
-              aria-label="Close"
-              className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-            >
-              <X size={18} />
-            </button>
-          </div>
-
-          <label htmlFor="compare-city-select" className="sr-only">
-            Select a city to compare
-          </label>
-          <select
-            id="compare-city-select"
-            value={secondCityId}
-            onChange={(e) => setSecondCityId(e.target.value)}
-            className="w-full mb-4 px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        <div className="flex items-center justify-between mb-4">
+          <h3 className="text-lg font-semibold text-slate-900 dark:text-slate-100">Compare Cities</h3>
+          <button
+            onClick={onClose}
+            aria-label="Close"
+            className="p-1 rounded hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
           >
-            <option value="">Select a city to compare...</option>
-            {otherCities.map((c) => (
-              <option key={c.id} value={c.id}>
-                {c.city}, {c.country}
-              </option>
-            ))}
-          </select>
+            <X size={18} />
+          </button>
+        </div>
 
-          <div className="flex gap-2 divide-x divide-slate-200 dark:divide-slate-700">
-            <CompareColumn city={primaryCity} unit={unit} />
-            <CompareColumn city={secondCity} unit={unit} />
-          </div>
-        </motion.div>
+        <label htmlFor="compare-city-select" className="sr-only">
+          Select a city to compare
+        </label>
+        <select
+          id="compare-city-select"
+          value={secondCityId}
+          onChange={(e) => setSecondCityId(e.target.value)}
+          className="w-full mb-4 px-3 py-2 text-sm border border-slate-300 dark:border-slate-600 rounded-lg bg-white dark:bg-slate-800 text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+        >
+          <option value="">Select a city to compare...</option>
+          {otherCities.map((c) => (
+            <option key={c.id} value={c.id}>
+              {c.city}, {c.country}
+            </option>
+          ))}
+        </select>
+
+        <div className="flex gap-2 divide-x divide-slate-200 dark:divide-slate-700">
+          <CompareColumn city={primaryCity} unit={unit} />
+          <CompareColumn city={secondCity} unit={unit} />
+        </div>
       </motion.div>
-    </AnimatePresence>
+    </motion.div>
   )
 }
 

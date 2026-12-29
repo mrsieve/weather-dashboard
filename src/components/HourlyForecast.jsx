@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { motion } from 'framer-motion'
+import { motion, AnimatePresence } from 'framer-motion'
 import { convertTemp } from '../utils/convertTemp'
 import { WeatherIcon } from '../utils/weatherIcons'
 import { getHourLabel, isNightHour } from '../utils/getCurrentHourLabel'
@@ -55,16 +55,18 @@ function HourlyForecast({ hourly, unit, city }) {
         })}
       </div>
 
-      {selectedHour && (
-        <HourlyDetailModal
-          hour={selectedHour}
-          hourIndex={selectedIndex}
-          city={city}
-          unit={unit}
-          label={selectedLabel}
-          onClose={() => setSelectedIndex(null)}
-        />
-      )}
+      <AnimatePresence>
+        {selectedHour && (
+          <HourlyDetailModal
+            hour={selectedHour}
+            hourIndex={selectedIndex}
+            city={city}
+            unit={unit}
+            label={selectedLabel}
+            onClose={() => setSelectedIndex(null)}
+          />
+        )}
+      </AnimatePresence>
     </div>
   )
 }

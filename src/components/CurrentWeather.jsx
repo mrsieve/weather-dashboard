@@ -68,14 +68,16 @@ function CurrentWeather({ city, unit, isFavorite, onToggleFavorite, allCities })
         </motion.div>
       </AnimatePresence>
 
-      {showCompare && (
-        <CityCompareModal
-          cities={allCities}
-          primaryCity={city}
-          unit={unit}
-          onClose={() => setShowCompare(false)}
-        />
-      )}
+      <AnimatePresence>
+        {showCompare && (
+          <CityCompareModal
+            cities={allCities}
+            primaryCity={city}
+            unit={unit}
+            onClose={() => setShowCompare(false)}
+          />
+        )}
+      </AnimatePresence>
     </>
   )
 }
