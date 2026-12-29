@@ -31,7 +31,7 @@ function HourlyForecast({ hourly, unit, city }) {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.25, delay: index * 0.03 }}
               whileHover={{ scale: 1.05 }}
-              className={`flex-shrink-0 w-16 backdrop-blur-sm rounded-lg border p-2 text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+              className={`flex-[1_0_4rem] backdrop-blur-sm rounded-lg border p-2 text-center cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
                 index === 0
                   ? 'bg-indigo-600 border-indigo-600 text-white'
                   : 'bg-white/80 dark:bg-slate-800/80 border-slate-200/50 dark:border-slate-700/50'
