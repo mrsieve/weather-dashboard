@@ -2,6 +2,27 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
+/* Scale text, spacing and icons up on larger screens */
+@layer base {
+  @media (min-width: 1024px) {
+    html {
+      font-size: 112.5%;
+    }
+    .lucide {
+      zoom: 1.125;
+    }
+  }
+
+  @media (min-width: 1440px) {
+    html {
+      font-size: 125%;
+    }
+    .lucide {
+      zoom: 1.25;
+    }
+  }
+}
+
 @layer utilities {
   .sr-only {
     position: absolute;
