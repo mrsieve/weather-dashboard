@@ -25,7 +25,7 @@ function TemperatureGraph({ hourly, unit }) {
       <h3 className="text-sm font-semibold text-slate-700 dark:text-slate-300 mb-3">Temperature Trend</h3>
       <div className="w-full h-48">
         <ResponsiveContainer width="100%" height="100%">
-          <LineChart data={data} margin={{ top: 5, right: 10, left: -20, bottom: 0 }}>
+          <LineChart data={data} margin={{ top: 5, right: 10, left: 0, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="currentColor" className="text-slate-200 dark:text-slate-700" />
             <XAxis
               dataKey="label"
