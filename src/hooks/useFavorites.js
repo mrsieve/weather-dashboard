@@ -2,8 +2,13 @@ import { useState, useEffect } from 'react'
 
 export function useFavorites() {
   const [favorites, setFavorites] = useState(() => {
-    const saved = localStorage.getItem('favorites')
-    return saved ? JSON.parse(saved) : []
+    try {
+      const saved = JSON.parse(localStorage.getItem('favorites'))
+      return Array.isArray(saved) ? saved : []
+    } catch {
+      // Saved data is corrupted, start with an empty list
+      return []
+    }
   })
 
   useEffect(() => {

@@ -8,8 +8,13 @@ const DEFAULT_SETTINGS = {
 
 export function useSettings() {
   const [settings, setSettings] = useState(() => {
-    const saved = localStorage.getItem('appSettings')
-    return saved ? { ...DEFAULT_SETTINGS, ...JSON.parse(saved) } : DEFAULT_SETTINGS
+    try {
+      const saved = JSON.parse(localStorage.getItem('appSettings'))
+      return { ...DEFAULT_SETTINGS, ...saved }
+    } catch {
+      // Saved data is corrupted, fall back to default settings
+      return DEFAULT_SETTINGS
+    }
   })
 
   useEffect(() => {

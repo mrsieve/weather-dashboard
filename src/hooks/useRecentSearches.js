@@ -4,8 +4,13 @@ const MAX_RECENT = 5
 
 export function useRecentSearches() {
   const [recentIds, setRecentIds] = useState(() => {
-    const saved = localStorage.getItem('recentSearches')
-    return saved ? JSON.parse(saved) : []
+    try {
+      const saved = JSON.parse(localStorage.getItem('recentSearches'))
+      return Array.isArray(saved) ? saved : []
+    } catch {
+      // Saved data is corrupted, start with an empty list
+      return []
+    }
   })
 
   useEffect(() => {
