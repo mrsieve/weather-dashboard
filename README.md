@@ -58,6 +58,8 @@ Layout ប្តូរតាមទំហំអេក្រង់ដោយស្�
 |---|---|
 | Mobile (តូចជាង 640px) | Header stack បញ្ឈរ, Forecast grid 3 columns, Weather Details 2 columns |
 | Tablet / Desktop (≥640px) | Header ជួរដេកតែមួយ, 7-Day Forecast ជួរដេកតែមួយ, Weather Details 4 columns |
+| Desktop (≥1024px) | អក្សរ គម្លាត និង icon ធំជាងមុន 112.5% |
+| Desktop ធំ (≥1440px) | អក្សរ គម្លាត និង icon ធំជាងមុន 125%, Hourly Forecast បង្ហាញទាំង 12 ម៉ោងពេញទទឹង |
 
 មិនចាំបាច់ setup អ្វីទេ : វា adapt ដោយស្វ័យប្រវត្តិ។
 
@@ -145,8 +147,9 @@ weather-dashboard/
 │   │   └── setup.js                      → Test setup (jest-dom)
 │   ├── App.jsx                           → Main app component
 │   ├── App.css                           → (មិនប្រើទៀត)
-│   ├── index.css                         → Tailwind import + dark variant
+│   ├── index.css                         → Tailwind import + dark variant + ទំហំអក្សរតាមអេក្រង់
 │   └── main.jsx                          → Entry point (ErrorBoundary wrapped)
+├── .env.example
 ├── .gitignore
 ├── eslint.config.js
 ├── index.html
@@ -199,7 +202,7 @@ weather-dashboard/
 
 ## 📄 License
 
-**Non-Commercial License :** អ្នកអាចប្រើ ចម្លង កែប្រែ និងចែកចាយកូដនេះដោយសេរីសម្រាប់គោលបំណងអប់រំ សិក្សា និងមិនមែនពាណិជ្ជកម្ម ឲ្យតែរក្សាទុកសេចក្តីជូនដំណឹង Copyright។ ហាមលក់ ជួល ឬយកទៅប្រើដើម្បីរកប្រាក់ ដោយគ្មានការអនុញ្ញាតជាលាយលក្ខណ៍អក្សរពីម្ចាស់កម្មសិទ្ធិ។ មើលព័ត៌មានលម្អិតក្នុងឯកសារ [LICENSE](LICENSE)។
+**Non-Commercial License:** អ្នកអាចប្រើ កែប្រែ និងចែកចាយកូដនេះដោយឥតគិតថ្លៃ សម្រាប់តែគោលបំណងមិនមែនពាណិជ្ជកម្ម ហើយត្រូវរក្សាសិទ្ធិម្ចាស់កូដដើម ដូចមានចែងក្នុងឯកសារកម្មសិទ្ធិ។
 
 ---
 
